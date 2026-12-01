@@ -1,0 +1,156 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Directory connection",
+        "description": "The search account is checked before this integration is saved. A plain ldap:// address without STARTTLS sends the password without encryption.",
+        "data": {
+          "url": "Server URL",
+          "verify_certificate": "Verify certificate",
+          "ca_file": "CA file",
+          "base_dn": "Base DN",
+          "bind_dn": "Bind DN",
+          "bind_password": "Bind password",
+          "starttls": "Use STARTTLS"
+        },
+        "data_description": {
+          "url": "Address of the directory, such as ldaps://ldap.example.com:636.",
+          "verify_certificate": "Check the server certificate and hostname.",
+          "ca_file": "Path of a private CA. A relative path is inside the Home Assistant config directory. An absolute path is used as entered. Leave empty for a public certificate.",
+          "base_dn": "Where accounts are searched, such as ou=users,dc=example,dc=com.",
+          "bind_dn": "Account used to search. Leave empty only when anonymous search works.",
+          "bind_password": "Password for that search account. Home Assistant stores it with this integration.",
+          "starttls": "Upgrade an ldap:// connection before the password is sent. Ignored for ldaps://."
+        }
+      },
+      "mapping": {
+        "title": "Directory mapping",
+        "description": "At least one role group is required. The display name is copied only the first time a person signs in.",
+        "data": {
+          "username_attribute": "Username attribute",
+          "user_filter": "User filter",
+          "display_name_attribute": "Display name attribute",
+          "group_attribute": "Group attribute",
+          "admin_group": "Admin group",
+          "user_group": "User group",
+          "read_only_group": "Read-only group",
+          "local_only_group": "Local-only group",
+          "create_users": "Create users",
+          "provider_name": "Provider name"
+        },
+        "data_description": {
+          "username_attribute": "What people type at sign-in. uid on OpenLDAP, sAMAccountName on Active Directory.",
+          "user_filter": "Filter run for that name. {username} is replaced with the escaped value.",
+          "display_name_attribute": "Copied onto the Home Assistant user the first time they sign in.",
+          "group_attribute": "Attribute that lists group DNs. Usually memberOf.",
+          "admin_group": "DN of the directory group for administrators. At least one of the three role groups is required.",
+          "user_group": "DN of the directory group for regular users. At least one of the three role groups is required.",
+          "read_only_group": "DN of the directory group for read-only users. At least one of the three role groups is required.",
+          "local_only_group": "Members can sign in only from the local network.",
+          "create_users": "On creates a Home Assistant user at the first successful sign-in. Off allows linked usernames only.",
+          "provider_name": "Label on the login screen."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Directory bind password",
+        "description": "The directory rejected the search account. Enter its current password.",
+        "data": {
+          "bind_password": "Bind password"
+        },
+        "data_description": {
+          "bind_password": "Password for that search account. Home Assistant stores it with this integration."
+        }
+      },
+      "reconfigure": {
+        "title": "Directory connection",
+        "description": "Leave the bind password empty to keep the stored one when the bind DN stays the same.",
+        "data": {
+          "url": "Server URL",
+          "verify_certificate": "Verify certificate",
+          "ca_file": "CA file",
+          "base_dn": "Base DN",
+          "bind_dn": "Bind DN",
+          "bind_password": "Bind password",
+          "starttls": "Use STARTTLS"
+        },
+        "data_description": {
+          "url": "Address of the directory, such as ldaps://ldap.example.com:636.",
+          "verify_certificate": "Check the server certificate and hostname.",
+          "ca_file": "Path of a private CA. A relative path is inside the Home Assistant config directory. An absolute path is used as entered. Leave empty for a public certificate.",
+          "base_dn": "Where accounts are searched, such as ou=users,dc=example,dc=com.",
+          "bind_dn": "Account used to search. Leave empty only when anonymous search works.",
+          "bind_password": "Password for that search account. Home Assistant stores it with this integration.",
+          "starttls": "Upgrade an ldap:// connection before the password is sent. Ignored for ldaps://."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The directory did not accept a connection.",
+      "invalid_auth": "The directory rejected the bind account or password.",
+      "plain_ldap": "This connection does not use TLS. The password crosses the network without encryption. Submit again to continue, or switch on STARTTLS.",
+      "invalid_url": "Enter an ldap:// or ldaps:// address with a host name.",
+      "bad_base": "The base DN was not found in the directory.",
+      "invalid_dn": "The base DN is not a valid LDAP DN.",
+      "certificate": "The server certificate could not be verified.",
+      "missing_ca": "The CA file path does not point at a file.",
+      "invalid_filter": "The user filter is not a valid LDAP filter, or it does not contain {username}.",
+      "no_role_group": "Enter the DN of at least one role group.",
+      "unknown": "The directory returned an unexpected error."
+    },
+    "abort": {
+      "already_configured": "This directory host and base DN are already configured.",
+      "reauth_successful": "The bind password was updated.",
+      "reconfigure_successful": "The connection was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Directory mapping",
+        "description": "At least one role group is required. A change reloads this integration. The provider id stays the same.",
+        "data": {
+          "username_attribute": "Username attribute",
+          "user_filter": "User filter",
+          "display_name_attribute": "Display name attribute",
+          "group_attribute": "Group attribute",
+          "admin_group": "Admin group",
+          "user_group": "User group",
+          "read_only_group": "Read-only group",
+          "local_only_group": "Local-only group",
+          "create_users": "Create users",
+          "provider_name": "Provider name"
+        },
+        "data_description": {
+          "username_attribute": "What people type at sign-in. uid on OpenLDAP, sAMAccountName on Active Directory.",
+          "user_filter": "Filter run for that name. {username} is replaced with the escaped value.",
+          "display_name_attribute": "Copied onto the Home Assistant user the first time they sign in.",
+          "group_attribute": "Attribute that lists group DNs. Usually memberOf.",
+          "admin_group": "DN of the directory group for administrators. At least one of the three role groups is required.",
+          "user_group": "DN of the directory group for regular users. At least one of the three role groups is required.",
+          "read_only_group": "DN of the directory group for read-only users. At least one of the three role groups is required.",
+          "local_only_group": "Members can sign in only from the local network.",
+          "create_users": "On creates a Home Assistant user at the first successful sign-in. Off allows linked usernames only.",
+          "provider_name": "Label on the login screen."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The directory did not accept a connection.",
+      "invalid_auth": "The directory rejected the bind account or password.",
+      "invalid_url": "Enter an ldap:// or ldaps:// address with a host name.",
+      "bad_base": "The base DN was not found in the directory.",
+      "invalid_dn": "The base DN is not a valid LDAP DN.",
+      "certificate": "The server certificate could not be verified.",
+      "missing_ca": "The CA file path does not point at a file.",
+      "invalid_filter": "The user filter is not a valid LDAP filter, or it does not contain {username}.",
+      "no_role_group": "Enter the DN of at least one role group.",
+      "unknown": "The directory returned an unexpected error."
+    }
+  },
+  "issues": {
+    "misconfigured": {
+      "title": "Directory configuration needs attention",
+      "description": "The directory is configured in a way that cannot work ({reason}). A directory that is only offline does not use this repair. Check the server URL, base DN, certificate, and group mapping."
+    }
+  }
+}

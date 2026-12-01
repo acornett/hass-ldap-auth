@@ -1,0 +1,168 @@
+rules:
+  action-setup:
+    status: exempt
+    comment: No actions. Linking is an authenticated page.
+  appropriate-polling:
+    status: exempt
+    comment: No periodic poll. The directory is contacted at setup, at sign-in, when linking, and when an access token is refreshed.
+  brands:
+    status: exempt
+    comment: |
+      The rule checks the Core brands repository. That repository no longer takes custom integrations. Users still get an icon from custom_components/ldap_auth/brand/, which Home Assistant has served locally since 2026.3. A brands pull request replaces those files only if this later moves into Core.
+  common-modules:
+    status: exempt
+    comment: No coordinator and no entities, so no coordinator.py or entity.py.
+  config-flow:
+    status: done
+    comment: UI flow, data_description on every field, connection in data, mapping in options.
+  config-flow-test-coverage:
+    status: done
+    comment: 100% of config_flow.py. Every error is shown and then recovered. Unique id asserted on create. User, options, reauth, and reconfigure.
+  dependency-transparency:
+    status: done
+    comment: |
+      ldap3 2.9.1 is the stable release published on PyPI by the project owner on 2021-07-18. It is LGPL v3, installed from PyPI, and not vendored. It is not a hand-uploaded build.
+  docs-actions:
+    status: exempt
+    comment: No actions.
+  docs-conditions:
+    status: exempt
+    comment: No conditions.
+  docs-high-level-description:
+    status: done
+    comment: README opening is directory sign-in for OpenLDAP and Active Directory.
+  docs-installation-instructions:
+    status: done
+    comment: Marketplace install, minimum Core, restart once, then the flow.
+  docs-removal-instructions:
+    status: done
+    comment: Delete the entry. Users remain. Directory sessions fail on next refresh. Local sessions stay.
+  docs-triggers:
+    status: exempt
+    comment: No triggers.
+  entity-event-setup:
+    status: exempt
+    comment: No entities.
+  entity-unique-id:
+    status: exempt
+    comment: No entities.
+  has-entity-name:
+    status: exempt
+    comment: No entities.
+  runtime-data:
+    status: done
+    comment: entry.runtime_data.
+  test-before-configure:
+    status: done
+    comment: Service bind and a size-1 base search before the entry is created.
+  test-before-setup:
+    status: done
+    comment: Same test at setup. ConfigEntryNotReady, ConfigEntryAuthFailed, or ConfigEntryError.
+  unique-config-entry:
+    status: done
+    comment: Unique id is normalized host plus base DN.
+
+  action-exceptions:
+    status: exempt
+    comment: No actions.
+  config-entry-unloading:
+    status: done
+    comment: Unload removes the provider and returns true. Reload inserts it again under the same entry id.
+  docs-configuration-parameters:
+    status: done
+    comment: Every options field.
+  docs-installation-parameters:
+    status: done
+    comment: Every config-flow field.
+  entity-unavailable:
+    status: exempt
+    comment: No entities.
+  integration-owner:
+    status: done
+    comment: codeowners is the repository owner's GitHub login.
+  log-when-unavailable:
+    status: done
+    comment: One line when the directory is unreachable, one line when a later attempt succeeds. No poll.
+  parallel-updates:
+    status: exempt
+    comment: No entity platform.
+  reauthentication-flow:
+    status: done
+    comment: Replaces the bind password after ConfigEntryAuthFailed.
+  test-coverage:
+    status: done
+    comment: Above 95% of every module. config_flow.py and diagnostics.py at 100%. The build fails on the per-module numbers.
+
+  devices:
+    status: exempt
+    comment: No devices.
+  diagnostics:
+    status: done
+    comment: Redacts the bind password.
+  discovery:
+    status: exempt
+    comment: A generic directory has no Home Assistant discovery. The user supplies the URL.
+  discovery-update-info:
+    status: exempt
+    comment: No discovery.
+  docs-data-update:
+    status: done
+    comment: Group and local-only are applied when a sign-in or link succeeds, and again when an access token is refreshed. A directory session ends on the next refresh after the account has no role. An unreachable directory keeps the session for about 15 minutes after the last success. There is no timer.
+  docs-examples:
+    status: exempt
+    comment: No entities, triggers, or actions to put in an automation.
+  docs-known-limitations:
+    status: done
+    comment: Private registration API, one DN per role, no nested-group walk, Active Directory primary group is absent from memberOf, bind password stored in the config entry, second user if someone signs in before linking, memberOf must already be on the entry. A lost role ends the directory session on the next token refresh.
+  docs-supported-devices:
+    status: done
+    comment: Written as supported directories. OpenLDAP and Active Directory when the configured group attribute is present. SASL and GSSAPI are out of version 1.
+  docs-supported-functions:
+    status: done
+    comment: Sign-in, role mapping, local-only, create-users, link page.
+  docs-troubleshooting:
+    status: done
+    comment: Same form error for a bad password, an unknown user, and a missing group. An unreachable directory returns directory_unavailable and does not count toward the IP ban. The reason is logged. Service-account entry rejected. Certificate errors.
+  docs-use-cases:
+    status: done
+    comment: New directory users, linking people who already have a local account, a local-only group.
+  dynamic-devices:
+    status: exempt
+    comment: No devices.
+  entity-category:
+    status: exempt
+    comment: No entities.
+  entity-device-class:
+    status: exempt
+    comment: No entities.
+  entity-disabled-by-default:
+    status: exempt
+    comment: No entities.
+  entity-translations:
+    status: exempt
+    comment: No entities.
+  exception-translations:
+    status: done
+    comment: Flow and repair text comes from strings.json. Link-page sentences come from link_strings.json. Sign-in uses invalid_auth, or directory_unavailable when the directory cannot be reached. The login page does not read those keys from this file.
+  icon-translations:
+    status: exempt
+    comment: No entities.
+  reconfiguration-flow:
+    status: done
+    comment: Connection fields. Unique id updated when host or base DN changes.
+  repair-issues:
+    status: done
+    comment: Only for a standing misconfiguration the user can fix. Transient downtime is ConfigEntryNotReady.
+  stale-devices:
+    status: exempt
+    comment: No devices.
+
+  async-dependency:
+    status: todo
+    comment: ldap3 is synchronous and does I/O. Executor calls are the documented fallback and the review signal that this rule is open. No pure-Python asyncio LDAP client installs on Home Assistant OS.
+  inject-websession:
+    status: exempt
+    comment: No HTTP. LDAP is TLS over TCP.
+  strict-typing:
+    status: done
+    comment: Strict mypy in CI with types-ldap3. Typed config entry on every entry point. Listing in Core's .strict-typing waits for a Core proposal.

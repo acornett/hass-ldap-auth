@@ -1,0 +1,19 @@
+name: Feature request
+description: A change to directory sign-in, role mapping, or the link page.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Who is blocked, and what they cannot do today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The behavior you want, including what should stay unchanged for people who already signed in.
+    validations:
+      required: true

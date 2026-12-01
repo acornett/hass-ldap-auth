@@ -1,0 +1,6 @@
+# The font is only the input to the brand rasterizer.
+third_party/** linguist-vendored
+
+# Lockfile and the PNGs Home Assistant serves. The source art is brand/*.svg.
+uv.lock linguist-generated
+custom_components/ldap_auth/brand/*.png linguist-generated

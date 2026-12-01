@@ -1,0 +1,93 @@
+dn: dc=example,dc=com
+objectClass: top
+objectClass: domain
+dc: example
+
+dn: ou=users,dc=example,dc=com
+objectClass: top
+objectClass: organizationalUnit
+ou: users
+
+dn: ou=groups,dc=example,dc=com
+objectClass: top
+objectClass: organizationalUnit
+ou: groups
+
+dn: ou=services,dc=example,dc=com
+objectClass: top
+objectClass: organizationalUnit
+ou: services
+
+dn: uid=auth,ou=services,dc=example,dc=com
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+cn: Auth
+sn: Service
+uid: auth
+uidNumber: 1000
+gidNumber: 1000
+homeDirectory: /home/auth
+userPassword: correct-horse-battery
+
+dn: uid=ada,ou=users,dc=example,dc=com
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+cn: Ada
+sn: Example
+uid: ada
+uidNumber: 1001
+gidNumber: 1001
+homeDirectory: /home/ada
+userPassword: correct-horse-battery
+
+dn: uid=grace,ou=users,dc=example,dc=com
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+cn: Grace
+sn: Example
+uid: grace
+uidNumber: 1002
+gidNumber: 1002
+homeDirectory: /home/grace
+userPassword: correct-horse-battery
+
+dn: uid=pat,ou=users,dc=example,dc=com
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+cn: Pat
+sn: Example
+uid: pat
+uidNumber: 1003
+gidNumber: 1003
+homeDirectory: /home/pat
+userPassword: correct-horse-battery
+
+dn: uid=sam,ou=users,dc=example,dc=com
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+cn: Sam
+sn: Example
+uid: sam
+uidNumber: 1004
+gidNumber: 1004
+homeDirectory: /home/sam
+userPassword: correct-horse-battery
+
+dn: cn=parents,ou=groups,dc=example,dc=com
+objectClass: top
+objectClass: groupOfNames
+cn: parents
+member: uid=ada,ou=users,dc=example,dc=com
+member: uid=pat,ou=users,dc=example,dc=com
+
+dn: cn=kids,ou=groups,dc=example,dc=com
+objectClass: top
+objectClass: groupOfNames
+cn: kids
+member: uid=grace,ou=users,dc=example,dc=com
+member: uid=pat,ou=users,dc=example,dc=com

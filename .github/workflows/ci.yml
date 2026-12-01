@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.14
+      - run: uv sync --frozen
+      - run: uv run pytest -m "not directory" --cov=custom_components/ldap_auth --cov-report=term-missing --cov-report=json
+      - run: uv run python scripts/check_coverage.py
+      - run: uv run python scripts/check_quality_scale.py
+      - run: uv run python scripts/check_translations.py
+      - run: uv run python scripts/check_house_strings.py
+      - run: uv run mypy
+      - name: Committed brand PNGs match the SVG render
+        run: |
+          dest=$(mktemp -d)
+          scripts/render-brand.sh "$dest"
+          for name in icon.png icon@2x.png logo.png logo@2x.png; do
+            cmp "$dest/$name" "custom_components/ldap_auth/brand/$name"
+          done
+
+  directory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.14
+      - run: uv sync --frozen
+      - run: scripts/directory.sh up
+      - run: uv run pytest -m directory --tb=short
+      - if: always()
+        run: scripts/directory.sh down
+
+  validate-hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa # main, 2026-06-08
+        with:
+          category: integration
+
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master

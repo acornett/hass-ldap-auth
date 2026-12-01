@@ -1,0 +1,57 @@
+[project]
+name = "hass-ldap-auth"
+version = "0.1.0"
+description = "Directory sign-in for Home Assistant using OpenLDAP or Active Directory."
+readme = "README.md"
+requires-python = ">=3.14.2"
+license = "MIT"
+dependencies = ["ldap3==2.9.1"]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18",
+    "pytest-cov>=7",
+    "pytest-homeassistant==2026.11.3",
+    "pytest-timeout>=2.4",
+    "types-ldap3==2.9.13.20260827",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+timeout = 10
+testpaths = ["tests"]
+markers = [
+    "directory: real OpenLDAP service container",
+]
+addopts = "--timeout=10 --strict-markers --snapshot-dirname=snapshots"
+pythonpath = ["."]
+
+[tool.coverage.run]
+branch = true
+source = ["custom_components/ldap_auth"]
+omit = ["custom_components/ldap_auth/translations/*"]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.coverage.json]
+output = "coverage.json"
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+mypy_path = "."
+explicit_package_bases = true
+namespace_packages = true
+packages = ["custom_components.ldap_auth"]
+warn_unused_ignores = true
+warn_return_any = true
+
+[[tool.mypy.overrides]]
+module = ["ldap3.*", "pyasn1.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"

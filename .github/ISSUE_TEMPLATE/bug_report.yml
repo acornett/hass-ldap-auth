@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in LDAP authentication did not work as documented.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove passwords, bind credentials, and certificate private keys before you submit. The log reason and the username are enough.
+  - type: input
+    id: core
+    attributes:
+      label: Home Assistant Core
+      description: Settings, About. This integration needs 2026.11 or newer.
+      placeholder: 2026.11.0
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Integration version
+      description: The installed release, or the commit if you installed from the default branch.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: directory
+    attributes:
+      label: Directory
+      options:
+        - OpenLDAP
+        - Active Directory
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what Home Assistant did instead.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Lines from custom_components.ldap_auth. Delete any password before pasting.
+      render: text
+  - type: checkboxes
+    id: redacted
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed passwords, bind credentials, and private keys from this report.
+          required: true

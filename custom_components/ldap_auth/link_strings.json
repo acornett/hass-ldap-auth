@@ -1,0 +1,8 @@
+{
+  "intro": "This connects a directory username to the Home Assistant account you are signed in as.\nUse the local password to open Home Assistant first when this person already has an account.\nThe directory password is checked and is not saved.",
+  "error": {
+    "invalid_auth": "That directory username or password was not accepted, or the account is not in a configured group.",
+    "already_linked": "That directory username is already linked to another Home Assistant account.",
+    "ambiguous": "That directory username matched more than one directory."
+  }
+}

@@ -1,0 +1,26 @@
+# serializer version: 1
+# name: test_password_is_redacted
+  dict({
+    'data': dict({
+      'base_dn': 'ou=users,dc=example,dc=com',
+      'bind_dn': 'uid=auth,ou=services,dc=example,dc=com',
+      'bind_password': '**REDACTED**',
+      'ca_file': '',
+      'starttls': True,
+      'url': 'ldaps://ldap.example.com:636',
+      'verify_certificate': True,
+    }),
+    'options': dict({
+      'admin_group': 'cn=parents,ou=groups,dc=example,dc=com',
+      'create_users': True,
+      'display_name_attribute': 'cn',
+      'group_attribute': 'memberOf',
+      'local_only_group': 'cn=kids,ou=groups,dc=example,dc=com',
+      'provider_name': 'LDAP',
+      'read_only_group': '',
+      'user_filter': '(&(objectClass=posixAccount)(uid={username}))',
+      'user_group': 'cn=kids,ou=groups,dc=example,dc=com',
+      'username_attribute': 'uid',
+    }),
+  })
+# ---
