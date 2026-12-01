@@ -1,6 +1,6 @@
 [project]
 name = "hass-ldap-auth"
-version = "0.1.0"
+version = "0.1.1"
 description = "Directory sign-in for Home Assistant using OpenLDAP or Active Directory."
 readme = "README.md"
 requires-python = ">=3.14.2"
