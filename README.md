@@ -265,14 +265,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full check list. The short path:
 ```sh
 uv python install 3.14
 uv sync
-uv run pytest -m "not directory"
+uv run python scripts/run_pytest.py -m "not directory"
 scripts/directory.sh up
-uv run pytest -m directory
+uv run python scripts/run_pytest.py -m directory
 scripts/directory.sh down
 scripts/render-brand.sh
 ```
 
-`scripts/directory.sh` starts a pinned OpenLDAP image, points `memberOf` at `groupOfNames`, and loads `tests/fixtures/directory.ldif`. The fixture domain is `example.com`. Laptop runs that skip the container use `pytest -m "not directory"`.
+`scripts/directory.sh` starts a pinned OpenLDAP image, points `memberOf` at `groupOfNames`, and loads `tests/fixtures/directory.ldif`. The fixture domain is `example.com`. Laptop runs that skip the container use `scripts/run_pytest.py -m "not directory"`.
 
 Brand art is the SVG in `brand/`. `scripts/render-brand.sh` rasterizes it with resvg 0.45.1 and the DejaVu Sans file under `third_party/dejavu/`. That font's license is `third_party/dejavu/COPYRIGHT`. The four PNGs in `custom_components/ldap_auth/brand/` are what Home Assistant serves. CI renders to a temporary directory and fails if a committed PNG differs.
 

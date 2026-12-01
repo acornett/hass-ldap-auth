@@ -9,7 +9,7 @@ Home Assistant Core 2026.11 or newer, Python 3.14.2 or newer, and [uv](https://d
 ```sh
 uv python install 3.14
 uv sync
-uv run pytest -m "not directory" --cov=custom_components/ldap_auth --cov-report=term-missing --cov-report=json
+uv run python scripts/run_pytest.py -m "not directory" --cov=custom_components/ldap_auth --cov-report=term-missing --cov-report=json
 uv run python scripts/check_coverage.py
 uv run python scripts/check_quality_scale.py
 uv run python scripts/check_translations.py
@@ -17,7 +17,7 @@ uv run python scripts/check_house_strings.py
 uv run mypy
 ```
 
-`scripts/directory.sh up` starts a pinned OpenLDAP container for `uv run pytest -m directory`. Stop it with `scripts/directory.sh down`. The fixture domain is `example.com`.
+`scripts/directory.sh up` starts a pinned OpenLDAP container for `uv run python scripts/run_pytest.py -m directory`. Stop it with `scripts/directory.sh down`. The fixture domain is `example.com`. `scripts/run_pytest.py` applies Home Assistant's httpx alias before pytest plugins load.
 
 `scripts/render-brand.sh` rasterizes `brand/` into the four PNGs Home Assistant serves. CI fails when a committed PNG differs from that render.
 
