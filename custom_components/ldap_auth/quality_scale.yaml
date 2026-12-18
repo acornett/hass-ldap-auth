@@ -98,7 +98,7 @@ rules:
     comment: No devices.
   diagnostics:
     status: done
-    comment: Redacts the bind password.
+    comment: Redacts the bind DN and the bind password.
   discovery:
     status: exempt
     comment: A generic directory has no Home Assistant discovery. The user supplies the URL.

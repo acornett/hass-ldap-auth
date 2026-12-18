@@ -3,7 +3,7 @@
   dict({
     'data': dict({
       'base_dn': 'ou=users,dc=example,dc=com',
-      'bind_dn': 'uid=auth,ou=services,dc=example,dc=com',
+      'bind_dn': '**REDACTED**',
       'bind_password': '**REDACTED**',
       'ca_file': '',
       'starttls': True,

@@ -16,7 +16,6 @@ PANEL_ICON = "mdi:account-key"
 
 CONNECT_TIMEOUT = 5
 SEARCH_SIZE_LIMIT = 2
-REDACTED = "**REDACTED**"
 
 # How long a directory answer can satisfy later access-token refreshes.
 DIRECTORY_CHECK_INTERVAL = 300

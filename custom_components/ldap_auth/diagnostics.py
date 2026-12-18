@@ -1,13 +1,19 @@
-"""Diagnostics download. The bind password is redacted."""
+"""Diagnostics download. The search account and its password are redacted."""
 
 from __future__ import annotations
 
 from typing import Any
 
+from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.core import HomeAssistant
 
-from .const import CONF_BIND_PASSWORD, REDACTED
+from .const import CONF_BIND_DN, CONF_BIND_PASSWORD
 from .runtime import LdapAuthConfigEntry
+
+TO_REDACT = {
+    CONF_BIND_DN,
+    CONF_BIND_PASSWORD,
+}
 
 
 async def async_get_config_entry_diagnostics(
@@ -15,7 +21,7 @@ async def async_get_config_entry_diagnostics(
 ) -> dict[str, Any]:
     """Return connection settings and the group mapping."""
     del hass
-    data = dict(entry.data)
-    password = str(data.get(CONF_BIND_PASSWORD, ""))
-    data[CONF_BIND_PASSWORD] = REDACTED if password else ""
-    return {"data": data, "options": dict(entry.options)}
+    return async_redact_data(
+        {"data": dict(entry.data), "options": dict(entry.options)},
+        TO_REDACT,
+    )

@@ -227,7 +227,7 @@ Removing the config entry removes the login provider. Users created by the direc
 
 Deleting `custom_components/ldap_auth` and restarting has the same effect on sign-in. Do not run a second integration that also inserts an auth provider.
 
-Diagnostics are on the device page. The download redacts the bind password.
+Diagnostics are on the device page. The download redacts the bind DN and the bind password.
 
 ## Troubleshooting
 
